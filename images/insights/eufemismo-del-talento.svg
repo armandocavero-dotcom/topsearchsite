@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Una persona real detrás de una máscara sonriente, entre comillas">
+<title>Una persona real detrás de una máscara sonriente, entre comillas</title>
+<rect width="800" height="450" fill="#F4EFE6"/>
+<circle cx="690" cy="90" r="150" fill="#E8DCC6" opacity=".55"/>
+<circle cx="90" cy="400" r="120" fill="#E8DCC6" opacity=".45"/>
+<rect x="0" y="400" width="800" height="50" fill="#E8DCC6"/><path d="M456.8 400 L465.6 325.2 M483.2 400 L474.4 325.2" stroke="#1B3A5C" stroke-width="17.6" stroke-linecap="round" fill="none"/><rect x="445.8" y="237.2" width="48.400000000000006" height="96.80000000000001" rx="19.8" fill="#1B3A5C"/><path d="M450.2 254.79999999999998 L434.8 307.6 M489.8 254.79999999999998 L505.2 307.6" stroke="#1B3A5C" stroke-width="15.400000000000002" stroke-linecap="round" fill="none"/><circle cx="470" cy="210.79999999999998" r="22.0" fill="#1B3A5C"/><path d="M300 150 Q300 300 380 320 Q460 300 460 150 Q380 120 300 150 Z" fill="#FFFFFF" stroke="#C45911" stroke-width="7"/><ellipse cx="350" cy="205" rx="20" ry="12" fill="#1B3A5C"/><ellipse cx="410" cy="205" rx="20" ry="12" fill="#1B3A5C"/><path d="M345 260 Q380 290 415 260" fill="none" stroke="#C45911" stroke-width="8" stroke-linecap="round"/><path d="M140 120 q-30 10 -30 50 h28 v-34 q0 -10 14 -14 z M200 120 q-30 10 -30 50 h28 v-34 q0 -10 14 -14 z" fill="#2E75B6"/><path d="M620 300 q30 -10 30 -50 h-28 v34 q0 10 -14 14 z M680 300 q30 -10 30 -50 h-28 v34 q0 10 -14 14 z" fill="#2E75B6"/>
+<rect x="0" y="442" width="800" height="8" fill="#C45911"/>
+</svg>

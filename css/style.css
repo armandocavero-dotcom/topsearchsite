@@ -378,3 +378,7 @@ nav.main .nav-client a.nav{color:var(--navy-deep);background:linear-gradient(180
 .faq summary::after{content:'+';position:absolute;right:0;top:0;color:var(--gold);font-size:1.4rem;line-height:1}
 .faq details[open] summary::after{content:'–'}
 .faq details p{margin:.8rem 0 0}
+/* Ilustraciones de Insights (dic 2026) */
+.article-illus{margin:1.8rem 0 2rem}
+.article-illus img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line-soft)}
