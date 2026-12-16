@@ -27,8 +27,8 @@ header.site.scrolled{box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .hdr-top-right{display:flex;align-items:center;gap:.9rem}
 .logo-chip{background:#fff;border-radius:6px;padding:7px 11px;display:flex;align-items:center;flex:none;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .logo-chip img{height:30px;display:block}
-.lang{border:1px solid var(--line);padding:.42rem .8rem;font-size:.72rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;transition:.25s;white-space:nowrap;border-radius:4px}
-.lang:hover{background:var(--gold);color:var(--navy-deep)}
+.lang{border:1px solid var(--gold);background:var(--gold);padding:.45rem .9rem;font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--navy-deep);text-transform:uppercase;transition:.25s;white-space:nowrap;border-radius:4px}
+.lang:hover,.lang:focus-visible{background:var(--gold-light);border-color:var(--gold-light);color:var(--navy-deep)}
 nav.main{border-top:1px solid var(--line-soft)}
 nav.main>ul{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2rem .3rem;list-style:none;margin:0;padding:.5rem 0}
 nav.main a.nav{font-size:1.18rem;letter-spacing:.02em;color:var(--ivory);opacity:.98;font-weight:600;padding:.6rem 1.15rem;border-radius:5px;white-space:nowrap;transition:.2s}
