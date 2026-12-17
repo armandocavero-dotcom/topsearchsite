@@ -382,3 +382,6 @@ nav.main .nav-client a.nav{color:var(--navy-deep);background:linear-gradient(180
 .article-illus{margin:1.8rem 0 2rem}
 .article-illus img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line-soft)}
+.card-img-link{display:block;cursor:pointer;overflow:hidden}
+.card-img-link .card-img{transition:transform .35s ease}
+.card-img-link:hover .card-img{transform:scale(1.03)}
