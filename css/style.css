@@ -73,9 +73,9 @@ nav.main a.nav.active{color:var(--gold-light)}
 /* ===========================================================
    HOME — Hero (portada B)
    =========================================================== */
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--navy-deep),var(--navy) 58%,var(--navy-soft));min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--hdr-h) + 3rem) 0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--navy-deep),var(--navy) 58%,var(--navy-soft));display:flex;flex-direction:column;justify-content:flex-start;padding-block:calc(var(--hdr-h) + 2rem) 0}
 .hb-visual{position:absolute;top:var(--hdr-h);right:0;bottom:0;width:56%;z-index:0;pointer-events:none}
-.hb-img{position:absolute;inset:0;background:url('../images/hero-bulb.jpg') no-repeat center 54%;background-size:auto 76%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 46%);mask-image:linear-gradient(90deg,transparent 0%,#000 46%);filter:contrast(1.03)}
+.hb-img{position:absolute;inset:0;background:url('../images/hero-bulb.jpg') no-repeat center 45%;background-size:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 46%);mask-image:linear-gradient(90deg,transparent 0%,#000 46%);filter:contrast(1.03)}
 .hb-tint{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(10,26,56,.5) 40%,rgba(10,26,56,.18) 72%,rgba(6,15,34,.35) 100%),radial-gradient(34% 46% at 57% 46%,rgba(201,162,95,.22),transparent 68%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero-inner{max-width:660px}
