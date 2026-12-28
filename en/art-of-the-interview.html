@@ -90,7 +90,7 @@
 {
 const $=i=>document.getElementById(i),lec=$('lec'),vista=$('vista'),hojas=$('hojas'),GAP=48;
 const caps=[...hojas.querySelectorAll('.cap')];
-let n=0,total=1,paso=1,z=1,abierto=false,foco=null;
+let n=0,total=1,paso=1,z=1,abierto=false,foco=null,ancla=null;
 const guarda=(k,v)=>{try{localStorage.setItem('aei-'+k,v)}catch(e){}},lee=k=>{try{return localStorage.getItem('aei-'+k)}catch(e){return null}};
 // página en la que cae un elemento, sin contar el desplazamiento
 const pag=el=>Math.round((el.getClientRects()[0].left-hojas.getBoundingClientRect().left)/paso);
@@ -102,18 +102,19 @@ function ir(p,anima=true){n=Math.max(0,Math.min(total-1,p));vista.scrollLeft=0;
  $('num').textContent='Page '+(n+1)+' of '+total;$('pro').style.width=(n+1)/total*100+'%';
  $('ti').textContent=capDe(n).querySelector('h2').textContent;
  document.querySelectorAll('[data-d]').forEach(b=>b.disabled=b.dataset.d<0?n===0:n===total-1);
- const b=bloques(),i=b.findIndex(x=>pag(x)>=n);guarda('b',i<0?b.length-1:i)}
-function rehace(){if(!abierto)return;const b=bloques(),el=b.find(x=>pag(x)>=n)||b[b.length-1];mide();ir(pag(el),false)}
+ const b=bloques(),i=b.findIndex(x=>pag(x)>=n);ancla=b[i<0?b.length-1:i];guarda('b',i<0?b.length-1:i)}
+// vuelve al párrafo que se estaba leyendo cuando cambia el tamaño o termina de cargar la letra
+function rehace(){if(!abierto)return;const el=ancla;mide();ir(pag(el),false);ancla=el}
 function abre(c){if(!abierto){foco=document.activeElement;abierto=true;lec.classList.add('on');document.body.style.overflow='hidden';mide()}
  $('menu').hidden=true;$('ind').setAttribute('aria-expanded',false);
- const k=caps.find(x=>x.dataset.c===c),b=bloques();ir(pag(k||b[+lee('b')||0]||b[0]),false);lec.focus({preventScroll:true})}
+ const k=caps.find(x=>x.dataset.c===c),b=bloques();const el=(k&&k.querySelector('h2'))||b[+lee('b')||0]||b[0];ir(pag(el),false);ancla=el;lec.focus({preventScroll:true})}
 function cierra(){abierto=false;lec.classList.remove('on');document.body.style.overflow='';if(location.hash)history.replaceState(null,'',location.pathname+location.search);foco&&foco.focus&&foco.focus()}
 function ruta(){const h=location.hash.slice(1);if(caps.some(c=>c.dataset.c===h))abre(h)}
 document.querySelectorAll('[data-leer]').forEach(b=>b.onclick=()=>abre());
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>ir(n+ +b.dataset.d));
 document.querySelectorAll('.ae ol a,.menu a').forEach(a=>a.onclick=e=>{e.preventDefault();const h=a.hash;history.replaceState(null,'',h);abre(h.slice(1))});
 $('cer').onclick=cierra;$('ind').onclick=()=>{const m=$('menu');m.hidden=!m.hidden;$('ind').setAttribute('aria-expanded',!m.hidden)};
-const letra=d=>{const b=bloques(),el=b.find(x=>pag(x)>=n)||b[b.length-1];z=Math.max(.8,Math.min(1.6,Math.round((z+d)*10)/10));hojas.style.setProperty('--z',z);guarda('z',z);mide();ir(pag(el),false)};
+const letra=d=>{const el=ancla;z=Math.max(.8,Math.min(1.6,Math.round((z+d)*10)/10));hojas.style.setProperty('--z',z);guarda('z',z);mide();ir(pag(el),false);ancla=el};
 $('mas').onclick=()=>letra(.1);$('menos').onclick=()=>letra(-.1);
 z=+lee('z')||1;hojas.style.setProperty('--z',z);
 addEventListener('keydown',e=>{if(!abierto)return;if(e.key==='ArrowRight'||e.key==='PageDown')ir(n+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')ir(n-1);else if(e.key==='Escape')cierra();else return;e.preventDefault()});
@@ -121,6 +122,9 @@ let x0=null,y0=0;vista.addEventListener('touchstart',e=>{x0=e.touches.length===1
 vista.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-y0))ir(n+(dx<0?1:-1));x0=null});
 // disuade la copia; no la hace imposible
 for(const ev of ['copy','cut','contextmenu','dragstart','selectstart'])lec.addEventListener(ev,e=>e.preventDefault());
+// si los capítulos se corren de página (letra que tarda en cargar o que falla), se vuelve a contar
+const mapa=()=>caps.map(c=>pag(c.querySelector('h2'))).join()+'/'+vista.clientHeight;let visto='';
+setInterval(()=>{if(!abierto)return;const m=mapa();if(m!==visto){rehace();visto=mapa()}},250);
 addEventListener('resize',rehace);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',rehace);addEventListener('hashchange',ruta);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{rehace();ruta()});
 }
